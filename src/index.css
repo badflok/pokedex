@@ -1,0 +1,365 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-400: #e3350d;
+  --color-secondary-400: #fff8ec;
+  --color-accent-400: #ffcb05;
+  --color-dark-400: #1e1b2e;
+  --color-lens-400: #2a75bb;
+}
+
+:root {
+  @apply font-sans text-dark-400 antialiased;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  @apply box-border;
+}
+
+html,
+body,
+#root {
+  @apply w-full min-w-[320px] min-h-full h-full m-0 p-0;
+}
+
+body {
+  background-color: #1e1b2e;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(227, 53, 13, 0.35), transparent 22rem),
+    radial-gradient(circle at 92% 92%, rgba(42, 117, 187, 0.30), transparent 24rem);
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+ul {
+  @apply m-0 p-0 list-none;
+}
+
+#root {
+  @apply p-5;
+}
+
+#root .page {
+  @apply flex w-full h-full min-h-0 gap-[18px];
+}
+
+#root .page .page-right {
+  @apply flex flex-1 min-w-0 min-h-0 flex-col gap-[18px];
+}
+
+#root header.page-header {
+  @apply grid grid-cols-[minmax(180px,1fr)_auto_minmax(130px,1fr)] items-center min-h-[76px] px-[22px] py-[14px] text-white rounded-2xl;
+  background: linear-gradient(135deg, #e3350d 0%, #b8250a 100%);
+  border-bottom: 6px solid #7d1805;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.brand {
+  @apply flex items-center gap-3;
+}
+
+.brand .lens {
+  @apply block w-9 h-9 rounded-full border-[3px] border-white;
+  background: radial-gradient(circle at 32% 30%, #bfe3ff 0%, #2a75bb 45%, #134a80 100%);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.18), 0 0 16px rgba(120, 190, 255, 0.7);
+}
+
+.brand h1 {
+  @apply m-0 text-[1.5rem] font-black tracking-[-0.02em] uppercase;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.tagline {
+  @apply px-4 py-2 text-[0.8rem] font-bold tracking-widest uppercase text-accent-400 rounded-full;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.profile {
+  @apply justify-self-end px-4 py-2 text-center text-dark-400 bg-accent-400 rounded-full text-[0.85rem] font-extrabold;
+  box-shadow: 0 4px 0 #b88f00;
+}
+
+.sidebar {
+  @apply w-[96px] flex-none px-3 py-[18px] rounded-2xl;
+  background: #2a2640;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.sidebar nav {
+  @apply h-full;
+}
+
+.sidebar ul {
+  @apply flex h-full flex-col items-stretch gap-3;
+}
+
+.sidebar li a {
+  @apply flex w-full h-14 items-center justify-center text-[#9d98bd] border border-transparent rounded-xl;
+  transition: 180ms ease;
+}
+
+.sidebar li a:hover {
+  @apply text-white;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.sidebar li a.active {
+  @apply text-white bg-primary-400;
+  box-shadow: 0 8px 18px rgba(227, 53, 13, 0.4);
+}
+
+.page-content {
+  @apply flex-1 min-h-0 overflow-auto p-7 rounded-2xl;
+  background: #fff8ec;
+  background-image: radial-gradient(rgba(30, 27, 46, 0.06) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+}
+
+.content-header {
+  @apply flex items-center min-h-[48px] mb-5 pb-4;
+  border-bottom: 3px solid #1e1b2e;
+}
+
+.content-header h2 {
+  @apply m-0 text-dark-400 text-[clamp(1.4rem,2vw,1.9rem)] leading-[1.2] font-black uppercase tracking-[-0.02em];
+}
+
+.dex-layout {
+  @apply grid gap-6 items-start grid-cols-[1fr_300px];
+}
+
+.pokemon-search {
+  @apply relative flex max-w-[420px] items-center mb-5 text-[#8a849f];
+}
+
+.pokemon-search svg {
+  @apply absolute left-4;
+}
+
+.pokemon-search input {
+  @apply w-full h-11 pl-11 pr-4 text-dark-400 bg-white border-2 border-dark-400 rounded-full text-sm font-semibold outline-none;
+  transition: box-shadow 180ms ease;
+}
+
+.pokemon-search input::placeholder {
+  @apply text-[#aaa6b8] font-normal;
+}
+
+.pokemon-search input:focus {
+  box-shadow: 0 0 0 4px rgba(227, 53, 13, 0.25);
+  border-color: #e3350d;
+}
+
+.pokemon-grid {
+  @apply grid gap-4 grid-cols-[repeat(auto-fill,minmax(150px,1fr))];
+}
+
+.empty-msg {
+  @apply m-0 px-5 py-6 text-[#625e72] bg-white border-2 border-dashed border-[#c9c4dc] rounded-xl text-[0.95rem] font-semibold;
+}
+
+.pokemon-card {
+  @apply relative flex flex-col items-center p-3 pt-4 bg-white rounded-2xl cursor-pointer border-2 border-dark-400;
+  box-shadow: 0 5px 0 #1e1b2e;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pokemon-card::before {
+  content: "";
+  @apply absolute inset-x-0 top-0 h-[84px] rounded-t-[14px];
+  background: var(--type-color);
+  opacity: 0.85;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 #1e1b2e;
+}
+
+.pokemon-card.selected {
+  @apply border-primary-400;
+  box-shadow: 0 5px 0 #e3350d;
+}
+
+.pokemon-card img {
+  @apply relative w-[104px] h-[104px] object-contain;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.25));
+}
+
+.pokemon-number {
+  @apply relative mt-1 text-[0.75rem] font-extrabold text-[#8a849f] tracking-widest;
+}
+
+.pokemon-name {
+  @apply relative mb-2 text-[1.05rem] font-black capitalize text-dark-400;
+}
+
+.pokemon-types {
+  @apply flex flex-wrap justify-center gap-1;
+}
+
+.type-badge {
+  @apply px-2.5 py-0.5 text-white text-[0.68rem] font-extrabold uppercase tracking-wider rounded-full;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.fav-btn {
+  @apply absolute right-2 top-2 z-10 w-8 h-8 flex items-center justify-center p-0 text-dark-400 bg-white/90 border-0 rounded-full cursor-pointer;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.fav-btn:hover {
+  transform: scale(1.15);
+}
+
+.fav-btn.on {
+  @apply text-primary-400;
+}
+
+.pokemon-detail {
+  @apply sticky top-0 flex flex-col items-center p-5 text-white rounded-2xl text-center;
+  background: #2a2640;
+  border: 3px solid #1e1b2e;
+  box-shadow: 0 8px 0 #1e1b2e;
+}
+
+.pokemon-detail.empty {
+  @apply text-[#9d98bd] text-sm font-semibold;
+}
+
+.pokemon-detail.empty p {
+  @apply m-0;
+}
+
+.detail-screen {
+  @apply flex w-full h-[190px] items-center justify-center rounded-xl;
+  background:
+    radial-gradient(circle at 50% 45%, var(--type-color) 0%, rgba(0, 0, 0, 0.55) 120%);
+  border: 4px solid #0f0d1a;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5);
+}
+
+.detail-screen img {
+  @apply w-[160px] h-[160px] object-contain;
+  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.45));
+}
+
+.pokemon-detail .pokemon-number {
+  @apply mt-3 text-accent-400;
+}
+
+.pokemon-detail h3 {
+  @apply m-0 mb-2 text-[1.5rem] font-black capitalize;
+}
+
+.measures {
+  @apply flex w-full justify-center gap-3 mt-4;
+}
+
+.measures > div {
+  @apply flex flex-1 flex-col py-2 rounded-xl;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.measures strong {
+  @apply text-[1rem] font-extrabold;
+}
+
+.measures span {
+  @apply text-[0.68rem] uppercase tracking-widest text-[#9d98bd];
+}
+
+.stats {
+  @apply w-full mt-4 flex flex-col gap-2;
+}
+
+.stats li {
+  @apply grid grid-cols-[72px_32px_1fr] items-center gap-2 text-[0.78rem] font-bold;
+}
+
+.stat-name {
+  @apply text-left text-[#c9c4e6];
+}
+
+.stat-value {
+  @apply text-right;
+}
+
+.stat-bar {
+  @apply block h-2.5 rounded-full overflow-hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.stat-bar span {
+  @apply block h-full rounded-full;
+  background: linear-gradient(90deg, #ffcb05, #e3350d);
+}
+
+@media (max-width: 960px) {
+  .dex-layout {
+    @apply grid-cols-1;
+  }
+
+  .pokemon-detail {
+    @apply static order-first;
+  }
+}
+
+@media (max-width: 720px) {
+  #root {
+    @apply p-[10px];
+  }
+
+  #root .page {
+    @apply flex-col gap-[10px];
+  }
+
+  #root .page .page-right {
+    @apply flex-1 gap-[10px];
+  }
+
+  #root header.page-header {
+    @apply grid-cols-[1fr_auto] min-h-[64px] px-3 py-[10px];
+  }
+
+  .tagline {
+    @apply hidden;
+  }
+
+  .sidebar {
+    @apply w-full h-[68px] flex-none p-[6px];
+  }
+
+  .sidebar ul {
+    @apply h-full flex-row;
+  }
+
+  .sidebar li {
+    @apply flex-1;
+  }
+
+  .sidebar li a {
+    @apply h-[54px];
+  }
+
+  .page-content {
+    @apply p-[18px];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    @apply scroll-auto;
+    transition-duration: 0.01ms !important;
+  }
+}
